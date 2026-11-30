@@ -309,7 +309,6 @@ scene("instructions", ()=>{
       doubleJump(),
       health(3)
     ]);
-    player.play("run");
     //shows how much health you have
     /** const heatlhText = add([
       text(hth.toString(), {
@@ -415,7 +414,6 @@ scene("instructions", ()=>{
     onButtonDown("moveUp", () => {
       // jump logic
       player.doubleJump();
-      player.play("run")
     });
 
     //Projectile
@@ -630,7 +628,6 @@ scene("instructions", ()=>{
       fixed(),
       z(10)
     ]);
-    player.play("run");
 
     //Lvl Exit
     const levelExit = add([
@@ -697,7 +694,6 @@ scene("instructions", ()=>{
     onButtonDown("moveUp", () => {
       // jump logic
       player.doubleJump();
-      player.play("run")
     });
 
     //Projectile
@@ -897,7 +893,7 @@ scene("instructions", ()=>{
       fixed(),
       z(10)
     ]);
-    player.play("run");
+    //player.play("run");
 
     //Lvl Exit
     const levelExit = add([
@@ -961,7 +957,6 @@ scene("instructions", ()=>{
     onButtonDown("moveUp", () => {
       // jump logic
       player.doubleJump();
-      player.play("run")
     });
 
     //Projectile
