@@ -4,22 +4,22 @@ nn.on("load", () => {
   kaplay({
     // Keyboard button setup
     buttons: {
-moveUp: {
-keyboard: ["up", "w"],
-gamepad: ["dpad-up"],
-},
-moveDown: {
-keyboard: ["down", "s"],
-gamepad: ["dpad-down"],
-},
-moveLeft: {
-keyboard: ["left", "a"],
-gamepad: ["dpad-left"],
-},
-moveRight: {
-keyboard: ["right", "d"],
-gamepad: ["dpad-right"],
-},
+      moveUp: {
+        keyboard: ["up", "w"],
+        gamepad: "dpad-up",
+      },
+      moveDown: {
+        keyboard: ["down", "s"],
+        gamepad: "dpad-down",
+      },
+      moveLeft: {
+        keyboard: ["left", "a"],
+        gamepad: "dpad-left",
+      },
+      moveRight: {
+        keyboard: ["right", "d"],
+        gamepad: "dpad-right",
+      },
     },
   });
 
@@ -150,9 +150,34 @@ gamepad: ["dpad-right"],
       body({
         isStatic: true
       }),
-      color(YELLOW),
       "platform"
     ]);
+  }
+
+  //Makes a moving platform
+  function makeMovingPlatform (x, y, lLim, rLim) {
+    const platform = add([
+      sprite("ground"),
+      outline(6),
+      scale(2),
+      area(),
+      pos(x, y),
+      body({
+        isStatic: true
+      }),
+      "platform"
+    ]);
+    let dir = 1;
+    platform.onUpdate(() => {
+      platform.pos.x += 100 * dir * dt();
+      if (platform.pos.x >= rLim) {
+        dir = -1;
+      }
+      if (platform.pos.x <= lLim) {
+        dir = 1;
+      }
+    });
+
   }
 
   //Spawns the red pot
@@ -229,63 +254,71 @@ gamepad: ["dpad-right"],
     spawnEnemy();
     spawnEnemy();
   }
-  
+
   //instructions scene
-scene("instructions", ()=>{
-  //background
-  add([
-    rect(width(), height()),
-    pos(0,0),
-    color(25,25,55),
-    fixed(),
-  ]);
-  //title
-  add([
-    text("night of the mage", {size: 42}),
-    pos(center().x, 55),
-    anchor("center"),
-    color(YELLOW),
-    fixed(),
-  ]);
-  add([
-    text("how to play", {size: 28}),
-    pos(center().x, 110),
-    anchor("center"),
-    color(WHITE),
-    fixed(),
-  ]);
-  
-  //instructions
-  const instructions = [
-    "use arrow keys to move",
-    "Press F to shoot spell",
-    "Press R after collecting 3 blue potions for bigger spell",
-    "collect blue poitions to increase speed",
-    "collect red potions to increase health",
-    "reach the portal to advance to next level",
-    "watch timer or you will LOSE!",
-  ];
-  instructions.forEach((line,i)=>{
+  scene("instructions", () => {
+    //background
     add([
-      text(line,{size: 18}),
-      pos(center().x, 165 + i *38),
+      rect(width(), height()),
+      pos(0, 0),
+      color(25, 25, 55),
+      fixed(),
+    ]);
+    //title
+    add([
+      text("night of the mage", {
+        size: 42
+      }),
+      pos(center().x, 55),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+    add([
+      text("how to play", {
+        size: 28
+      }),
+      pos(center().x, 110),
       anchor("center"),
       color(WHITE),
       fixed(),
     ]);
+
+    //instructions
+    const instructions = [
+      "use arrow keys to move",
+      "Press F to shoot spell",
+      "Press R after collecting 3 blue potions for bigger spell",
+      "collect blue poitions to increase speed",
+      "collect red potions to increase health",
+      "reach the portal to advance to next level",
+      "watch timer or you will LOSE!",
+    ];
+    instructions.forEach((line, i) => {
+      add([
+        text(line, {
+          size: 18
+        }),
+        pos(center().x, 165 + i * 38),
+        anchor("center"),
+        color(WHITE),
+        fixed(),
+      ]);
+    });
+    //start
+    add([
+      text("Press enter to start", {
+        size: 24
+      }),
+      pos(center().x, height() - 40),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+    onKeyPress("enter", () => {
+      go("level1");
+    });
   });
-  //start
-  add([
-    text("Press enter to start",{size: 24}),
-    pos(center().x, height()-40),
-    anchor("center"),
-    color(YELLOW),
-    fixed(),
-  ]);
-  onKeyPress("enter", ()=>{
-    go("level1");
-  });
-});
   //1st level
   scene("level1", () => {
     setGravity(640);
@@ -435,6 +468,7 @@ scene("instructions", ()=>{
       ]);
     }
     onKeyPress("f", shoot);
+    onGamepadButtonPress("B", shoot);
 
     function exAtk () {
       if (ene >= 3) {
@@ -559,7 +593,7 @@ scene("instructions", ()=>{
         easings.linear);
       wait(0.5, () => {
         spawnSide = "left";
-        go("level2")
+        go("level3")
       });
     });
   });
@@ -843,8 +877,6 @@ scene("instructions", ()=>{
   scene("level3", () => {
     setGravity(640);
     tDamage = true;
-    let cannonX = 4250;
-    let cannonY = height() - 320 - 100;
     let facing = RIGHT;
 
     //adds background
@@ -911,20 +943,22 @@ scene("instructions", ()=>{
     ]);
 
     //Platform Setting
-    makePlatform(0, height() - 80, 220);
-    makePlatform(350, height() - 180, 120);
-    makePlatform(700, height() - 280, 120);
-    makePlatform(1050, height() - 200, 120);
-    makePlatform(1400, height() - 320, 120);
-    makePlatform(1750, height() - 240, 120);
-    makePlatform(2100, height() - 350, 120);
-    makePlatform(2450, height() - 250, 120);
-    makePlatform(2800, height() - 350, 120);
-    makePlatform(3150, height() - 230, 120);
-    makePlatform(3500, height() - 330, 120);
-    makePlatform(3850, height() - 220, 120);
-    makePlatform(4200, height() - 320, 120);
-    makePlatform(4550, height() - 180, 250);
+    makePlatform(0, height() - 80, 180);
+    makePlatform(300, height() - 220, 100);
+    makePlatform(600, height() - 350, 100);
+    makePlatform(900, height() - 230, 90);
+    makePlatform(1200, height() - 400, 100);
+    makeMovingPlatform(1500, height() - 280, 1400, 1800);
+    makePlatform(1900, height() - 420, 90);
+    makePlatform(2200, height() - 280, 90);
+    makeMovingPlatform(2500, height() - 400, 2400, 2800);
+    makePlatform(2900, height() - 500, 90);
+    makePlatform(3200, height() - 350, 90);
+    makePlatform(3500, height() - 480, 90);
+    makeMovingPlatform(3800, height() - 300, 3700, 4100);
+    makePlatform(4200, height() - 450, 90);
+    makePlatform(4500, height() - 300, 100);
+    makePlatform(4800, height() - 180, 250);
 
 
     //Collectibles
@@ -1000,41 +1034,42 @@ scene("instructions", ()=>{
     }
     onKeyPress("r", exAtk);
 
-    //Create cannon
+    //CANNON CREATION
     add([
       sprite("cannon"),
-      pos(cannonX, cannonY),
-      scale(10),
+      pos(600, height() - 650),
+      scale(5),
       anchor("center"),
     ]);
 
-    //Shoot stars every 2 seconds
+
+    //Star sprite moves down vertically and is fired from the cannon
     loop(2, () => {
       const star = add([
         sprite("star"),
-        pos(cannonX - 50, cannonY),
+        pos(600, height() - 550),
         scale(1.5),
         anchor("center"),
         area(),
+        offscreen({
+          destroy: true
+        }),
         "star"
       ]);
-
-      star.move(LEFT, 300);
+      star.move(DOWN, 300);
     });
+
 
     player.onCollide("star", (star) => {
       destroy(star);
 
       if (tDamage) {
         tDamage = false;
-
         player.hurt(1);
         hPoint.text = "Health: " + player.hp();
-
         if (player.hp() <= 0) {
           go("lose");
         }
-
         wait(1, () => {
           tDamage = true;
         });
@@ -1184,13 +1219,13 @@ scene("instructions", ()=>{
       }),
       pos(center()),
       anchor("center"),
-      color(YELLOW),
+      color(RED),
     ]);
     add([
       text("Press ENTER to play again"),
       pos(center().add(0, 120)),
       anchor("center"),
-      color(YELLOW),
+      color(RED),
     ]);
     onKeyPress("enter", () => {
       gameScore = 0;
