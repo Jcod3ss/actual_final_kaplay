@@ -27,6 +27,10 @@ nn.on("load", () => {
       bigAtk: {
         keyboard: ["r"],
         gamepad: "rshoulder",
+      },
+      enter: {
+        keyboard: ["enter"],
+        gamepad: "west",
       }
     },
   });
@@ -410,7 +414,7 @@ nn.on("load", () => {
       color(YELLOW),
       fixed(),
     ]);
-    onKeyPress("enter", () => {
+    onButtonPress("enter", () => {
       go("level 1");
     });
   });
@@ -1737,7 +1741,7 @@ nn.on("load", () => {
       anchor("center"),
       color(BLACK),
     ]);
-    onKeyPress("enter", () => {
+    onButtonPress("enter", () => {
       gameScore = 0;
       timeLeft = 200;
       go("level 1");
@@ -1774,7 +1778,7 @@ nn.on("load", () => {
       anchor("center"),
       color(RED),
     ]);
-    onKeyPress("enter", () => {
+    onButtonPress("enter", () => {
       //gameScore = 0;
       timeLeft = 180;
       ene = 0;
