@@ -189,7 +189,7 @@ nn.on("load", () => {
         
       }
         //same code above but it just moves vertically by changing the y value
-        function MovingPVert (x, y, lLim, rLim) {
+        function MovingPVert (x, y) {
           const platform = add([
             sprite("ground"),
             outline(6),
@@ -203,11 +203,11 @@ nn.on("load", () => {
           ]);
           let dir = 1;
           platform.onUpdate(() => {
-            platform.pos.y += 100 * dir * dt();
-            if (platform.pos.y >= rLim) {
+            platform.pos.y += 50 * dir * dt();
+            if (platform.pos.y >= height() - 150) {
               dir = -1;
             }
-            if (platform.pos.y <= lLim) {
+            if (platform.pos.y <= height() - 400) {
               dir = 1;
             }
           });
@@ -568,7 +568,7 @@ nn.on("load", () => {
             }
 
             //if player falls beyond this limit, the game will go to lose
-            if (player.pos.y > height() + 250) {
+            if (player.pos.y > height() + 500) {
               go("lose");
             }
           });
@@ -848,7 +848,7 @@ nn.on("load", () => {
               go("lose");
             }
             //copied and pasted from above
-            if (player.pos.y > height() + 250) {
+            if (player.pos.y > height() + 500) {
               go("lose");
             }
           });
@@ -1004,17 +1004,14 @@ nn.on("load", () => {
 
           //Platform Setting
           makePlatform(0, height() - 80, 180);
-          makePlatform(300, height() - 220, 100);
-          makePlatform(600, height() - 350, 100);
-          makePlatform(900, height() - 230, 90);
+          makePlatform(450, height() - 220, 100);
+          MovingPVert(900, height() - 230, 90);
           makePlatform(1200, height() - 400, 100);
           MovingP(1500, height() - 280, 1400, 1800);
           makePlatform(1900, height() - 420, 90);
-          makePlatform(2200, height() - 280, 90);
-          MovingP(2500, height() - 400, 2400, 2800);
+          MovingP(2300, height() - 400, 2400, 2800);
           makePlatform(2900, height() - 500, 90);
-          makePlatform(3200, height() - 350, 90);
-          makePlatform(3500, height() - 480, 90);
+          MovingPVert(3200, height() - 480, 90);
           MovingP(3800, height() - 300, 3700, 4100);
           makePlatform(4200, height() - 450, 90);
           makePlatform(4500, height() - 300, 100);
@@ -1135,7 +1132,7 @@ nn.on("load", () => {
               go("lose");
             }
             //copied and pasted from above
-            if (player.pos.y > height() + 250) {
+            if (player.pos.y > height() + 500) {
               go("lose");
             }
           });
