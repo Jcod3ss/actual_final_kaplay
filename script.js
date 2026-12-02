@@ -211,11 +211,13 @@ nn.on("load", () => {
 
 
   //Spawns the enemy
-  function spawnEnemy () {
+  function spawnEnemy (maxX = 4300) {
+    const spawnX = rand(100, maxX);
+    const spawnY = rand(height() - 500, height() - 160);
     const enemy = add([ //Later change this to where the platforms are actually placed
       sprite("enemy"),
       scale(2),
-      pos(rand(1500, 3000), height() - 160),
+      pos(spawnX, spawnY),
       area(),
       anchor("center"),
       "enemy"
@@ -232,27 +234,16 @@ nn.on("load", () => {
   }
 
   //Spawns in the enemies in a set wave; will later get rid of
-  function spawnEnemyWave () {
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
-    spawnEnemy();
+  //Spawns in the enemies in a set wave; will later get rid of
+  function spawnEnemyWave (maxX = 4300) {
+    function spawnChunk () {
+      const amount = rand(4, 6);
+      for (let i = 0; i < amount; i++) {
+        spawnEnemy(maxX);
+      }
+      wait(rand(3, 4), spawnChunk);
+    }
+    wait(rand(3, 4), spawnChunk);
   }
 
   //instructions scene
@@ -427,7 +418,7 @@ nn.on("load", () => {
     spawnBPot(2900, height() - 250);
 
     // ENEMIES get rid of later
-    spawnEnemyWave();
+    spawnEnemyWave(4500);
 
     //Player Controls
     onButtonDown("moveRight", () => {
@@ -708,7 +699,7 @@ nn.on("load", () => {
     spawnBPot(4400, height() - 210);
 
     //ENEMIES get rid of later
-    spawnEnemyWave();
+    spawnEnemyWave(4500);
 
     //Player Controls
     onButtonDown("moveRight", () => {
@@ -971,7 +962,7 @@ nn.on("load", () => {
     spawnBPot(4250, height() - 310);
 
     //ENEMIES get rid of later
-    spawnEnemyWave();
+    spawnEnemyWave(4500);
 
     //Player Controls
     onButtonDown("moveRight", () => {
