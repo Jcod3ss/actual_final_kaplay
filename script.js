@@ -40,6 +40,7 @@ nn.on("load", () => {
   let hPoint;
   let player;
   let tDamage = true;
+  let cLevel = "level1";
 
   //Loading Sprites
   //Player
@@ -312,6 +313,7 @@ nn.on("load", () => {
   });
   //1st level
   scene("level1", () => {
+    cLevel = "level1";
     setGravity(640);
     tDamage = true;
     let facing = RIGHT;
@@ -591,6 +593,7 @@ nn.on("load", () => {
 
   //Start of Scene 2
   scene("level2", () => {
+    cLevel = "level2";
     setGravity(640);
     tDamage = true;
     let facing = RIGHT;
@@ -866,6 +869,7 @@ nn.on("load", () => {
 
   //Start of Scene 3
   scene("level3", () => {
+    cLevel = "level3";
     setGravity(640);
     tDamage = true;
     let facing = RIGHT;
@@ -1223,7 +1227,7 @@ nn.on("load", () => {
       timeLeft = 300;
       ene = 0;
       hth = 0;
-      go("level1");
+      go(cLevel);
     });
   });
 
