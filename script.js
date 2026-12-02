@@ -1,3 +1,4 @@
+//Night of The Mage
 //Created by Jason C, Joseph V, Marcos M, Zach R
 
 nn.on("load", () => {
@@ -365,7 +366,7 @@ nn.on("load", () => {
     ]);
     //title
     add([
-      text("night of the mage", {
+      text("Night Of The Mage", {
         size: 42
       }),
       pos(center().x, 55),
@@ -384,30 +385,121 @@ nn.on("load", () => {
     ]);
 
     //instructions
-    const instructions = [
-      "use left joystick to move right and left",
-      "Press B to jump",
-      "Use Y to Enter or Restart",
-      "Use The Right Trigger to shoot spells and R button to Use your Big Spell",
-      "use wasd keys to move",
-      "Press F to shoot spell",
-      "Press R after collecting 3 blue potions for bigger spell",
-      "collect blue poitions to increase speed",
-      "collect red potions to increase health",
-      "reach the portal to advance to next level",
-      "watch timer or you will LOSE!",
-    ];
-    instructions.forEach((line, i) => {
+    add([
+      text("MOVEMENT", {size: 22}),
+      pos(center().x,155),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+    
+    add([
+      text("use left joystick to move right and left", {size: 16}),
+      pos(center().x,180),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
+     add([
+      text("Press B to jump", {size: 16}),
+      pos(center().x,200),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
       add([
-        text(line, {
-          size: 30
-        }),
-        pos(center().x, 165 + i * 38),
-        anchor("center"),
-        color(WHITE),
-        fixed(),
-      ]);
-    });
+      text("use wasd keys to move", {size: 16}),
+      pos(center().x,225),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
+    //spells
+     add([
+      text("SPELLS", {size: 22}),
+      pos(center().x,255),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+    
+    add([
+      text("Press F to shoot spell", {size: 16}),
+      pos(center().x,280),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
+     add([
+      text("Use The Right Trigger to shoot spells and R button to Use your Big Spell", {size: 16}),
+      pos(center().x,305),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
+    add([
+      text("Press R after collecting 3 blue potions for bigger spell", {size: 16}),
+      pos(center().x,330),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
+    //potions
+     add([
+      text("POTIONS", {size: 22}),
+      pos(center().x,365),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+    
+     add([
+      text("collect blue poitions to increase speed", {size: 16}),
+      pos(center().x,390),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
+    add([
+      text("collect red potions to increase health", {size: 16}),
+      pos(center().x,410),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
+    //goal
+     add([
+      text("GOAL", {size: 22}),
+      pos(center().x,435),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+    
+     add([
+      text("reach the portal to advance to next level", {size: 16}),
+      pos(center().x,460),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
+     add([
+      text("watch timer or you will LOSE!", {size: 16}),
+      pos(center().x,485),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+    
     //start
     add([
       text("Press Y or enter to start", {
