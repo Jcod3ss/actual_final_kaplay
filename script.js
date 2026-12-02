@@ -305,7 +305,7 @@ nn.on("load", () => {
     //updates the enemy to go for the player. If the player passes wave 1, the code checks if there are two players and moves to the one where the player actually exists
     enemy.onUpdate(() => {
       if (player && player.exists()) {
-        enemy.moveTo(player.pos, 170);
+        enemy.moveTo(player.pos, 140);
       }
     });
 
