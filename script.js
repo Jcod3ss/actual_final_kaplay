@@ -552,7 +552,7 @@ nn.on("load", () => {
       player.play("run");
     });
 
-    onButtonDown("moveUp", () => {
+    onButtonPress("moveUp", () => {
       // jump logic
       player.doubleJump();
     });
@@ -853,7 +853,7 @@ nn.on("load", () => {
       player.play("run");
     });
 
-    onButtonDown("moveUp", () => {
+    onButtonPress("moveUp", () => {
       // jump logic
       player.doubleJump();
     });
@@ -1134,7 +1134,7 @@ nn.on("load", () => {
       player.play("run");
     });
 
-    onButtonDown("moveUp", () => {
+    onButtonPress("moveUp", () => {
       // jump logic
       player.doubleJump();
     });
