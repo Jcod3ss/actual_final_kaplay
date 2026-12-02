@@ -31,7 +31,7 @@ nn.on("load", () => {
   let boostActive = false;
   let soundEffect, bgm;
   let isPlaying = false;
-  let timeLeft = 300;
+  let timeLeft = 180;
   let healthText = 0;
   let energyText = 0;
   let hth = 0;
