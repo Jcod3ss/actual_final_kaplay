@@ -155,6 +155,7 @@ nn.on("load", () => {
   );
   loadMusic("bgm2", "assets/bgm_2.mp3");
   loadMusic("bgm3", "assets/bgm_3.mp3");
+  loadMusic("bgm4", "assets/boss.mp3");
 
   //Sound effect logic
   function playSoundEffect () {
@@ -488,16 +489,16 @@ nn.on("load", () => {
     ]);
 
     //Platform Setting
-    makePlatform(0, height() - 80, 350);
-    makePlatform(420, height() - 170, 180);
-    makePlatform(880, height() - 260, 160);
-    makePlatform(1220, height() - 170, 180);
-    makePlatform(1470, height() - 280, 180);
-    makePlatform(1930, height() - 190, 180);
-    makePlatform(2390, height() - 300, 180);
-    makePlatform(2850, height() - 200, 180);
-    makePlatform(3300, height() - 290, 200);
-    makePlatform(3770, height() - 200, 250);
+    makePlatform(0, height() - 80);
+    makePlatform(420, height() - 170);
+    makePlatform(880, height() - 260);
+    makePlatform(1220, height() - 170);
+    makePlatform(1470, height() - 280);
+    makePlatform(1930, height() - 190);
+    makePlatform(2390, height() - 300);
+    makePlatform(2850, height() - 200);
+    makePlatform(3300, height() - 290);
+    makePlatform(3770, height() - 200);
 
 
     //Collectibles
@@ -772,17 +773,17 @@ nn.on("load", () => {
     ]);
 
     //Platform Setting
-    makePlatform(0, height() - 80, 220);
-    makePlatform(450, height() - 220, 140);
-    makePlatform(900, height() - 340, 110);
-    MovingPVert(1300, height() - 280, 150);
-    makePlatform(1750, height() - 430, 110);
-    makePlatform(2150, height() - 500, 160);
-    makePlatform(2600, height() - 430, 120);
-    makePlatform(3050, height() - 330, 140);
-    MovingPVert(3500, height() - 400, 110);
-    makePlatform(3900, height() - 260, 150);
-    makePlatform(4350, height() - 150, 250);
+    makePlatform(0, height() - 80);
+    makePlatform(450, height() - 220);
+    makePlatform(900, height() - 340);
+    MovingPVert(1300, height() - 280);
+    makePlatform(1750, height() - 430);
+    makePlatform(2150, height() - 500);
+    makePlatform(2600, height() - 430);
+    makePlatform(3050, height() - 330);
+    MovingPVert(3500, height() - 400);
+    makePlatform(3900, height() - 260);
+    makePlatform(4350, height() - 150);
 
 
     //Collectibles
@@ -1045,19 +1046,19 @@ nn.on("load", () => {
     ]);
 
     //Platform Setting
-    makePlatform(0, height() - 80, 180);
-    makePlatform(450, height() - 220, 100);
-    MovingPVert(900, height() - 230, 90);
-    makePlatform(1200, height() - 400, 100);
-    MovingP(1500, height() - 280, 1400, 1800);
-    makePlatform(1900, height() - 420, 90);
+    makePlatform(0, height() - 80);
+    makePlatform(450, height() - 220);
+    MovingPVert(900, height() - 230);
+    makePlatform(1200, height() - 400);
+    MovingP(1500, height() - 280, 1500, 1800);
+    makePlatform(1900, height() - 420);
     MovingP(2300, height() - 400, 2400, 2800);
-    makePlatform(2900, height() - 500, 90);
-    MovingPVert(3200, height() - 480, 90);
-    MovingP(3800, height() - 300, 3700, 4100);
-    makePlatform(4200, height() - 450, 90);
-    makePlatform(4500, height() - 300, 100);
-    makePlatform(4800, height() - 180, 250);
+    makePlatform(2900, height() - 500);
+    MovingPVert(3200, height() - 350);
+    MovingP(3600, height() - 300, 3600, 4100);
+    makePlatform(4200, height() - 450);
+    makePlatform(4500, height() - 300);
+    makePlatform(4800, height() - 180);
 
 
     //Collectibles
@@ -1257,6 +1258,316 @@ nn.on("load", () => {
         spawnSide = "left";
         go("level4")
       });
+    });
+  });
+
+  //LEVEL4 SCENE 4 
+  //yayyy boss lvl
+  scene("level4", () => {
+    cLevel = "level4";
+    setGravity(640);
+    let facing = RIGHT;
+    tDamage = true;
+    //cavebackground
+    add([
+      sprite("bg2", {
+        width: width(),
+        height: height(),
+      }),
+      pos(0, 0),
+      fixed(),
+    ]);
+
+    //wizard player
+    player = add([
+      sprite("wizard"),
+      pos(100, height() - 160),
+      anchor("center"),
+      area(),
+      scale(3),
+      body({
+        jumpForce: JUMP_FORCE,
+      }),
+      doubleJump(),
+      health(3),
+    ]);
+    
+    //energy thing
+    const energyText = add([
+      text("Energy: " + ene.toString(), {
+        size: 24,
+      }),
+      pos(24, 55),
+      color(BLUE),
+      fixed(),
+      z(100),
+    ]);
+
+    //Player health
+      const hPoint = add([
+      text("Health: " + player.hp(), {
+        size: 24,
+      }),
+      pos(24, 25),
+      color(RED),
+      fixed(),
+      z(100),
+    ]);
+
+    //platform Setting
+    //created a floor across the entire screen
+
+    for (let x = 0; x < width(); x += 232) {
+      makePlatform(x, height() - 80);
+    }
+
+    //Elevated platforms
+    makePlatform(50, height() - 220);
+    makePlatform(width() / 2 - 116, height() - 350);
+    makePlatform(width() - 282, height() - 220);
+
+    //Collectibles
+
+    //Health pots
+    spawnPot(100, height() - 252);
+    spawnPot(width() - 100, height() - 252);
+
+    //Energy pots
+    spawnBPot(220, height() - 252);
+    spawnBPot(width() / 2, height() - 382);
+    spawnBPot(width() - 220, height() - 252);
+
+    //Health pots
+    player.onCollide("pot", (item) => {
+      destroy(item);
+      play("drink");
+
+      if (player.hp() < 3) {
+        player.heal(1);
+      }
+
+      hPoint.text = "Health: " + player.hp();
+    });
+
+    //Energy pots
+    player.onCollide("Bpot", (item) => {
+      destroy(item);
+      play("drink");
+
+      ene++;
+      energyText.text = "Energy: " + ene.toString();
+
+      //Speed boost
+      playerSpeed = BOOST_SPEED;
+      boostActive = true;
+
+      wait(6, () => {
+        playerSpeed = SPEED;
+        boostActive = false;
+      });
+    });
+
+    //Adds the boss
+    const boss = add([
+      sprite("boss"),
+      pos(width() - 180, height() - 350),
+      anchor("center"),
+      area(),
+      scale(2.5),
+      health(12),
+      "boss",
+    ]);
+
+    boss.play("idle");
+
+    //Makes the boss float
+    boss.onUpdate(() => {
+      boss.pos.y = height() - 350 + Math.sin(time() * 2) * 20;
+    });
+    //makes the boss float around the arena
+    boss.onUpdate(() => {
+      boss.pos.x = width() / 2 + Math.cos(time() * 0.6) * Math.max(0, width() / 2 - 180);
+
+      boss.pos.y = height() - 350 + Math.sin(time() * 0.6) * 45;
+    });
+
+    //ref + also remembered how to do this from the swift project,  https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sin
+    //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/cos
+    //boss health bar title
+    add([
+      text("BOSS HEALTH", {
+        size: 24,
+      }),
+      pos(width() / 2, 25),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+      z(100),
+    ]);
+
+    //background of health bar
+    add([
+      rect(300, 20),
+      pos(width() / 2 - 150, 50),
+      color(BLACK),
+      fixed(),
+      z(100),
+    ]);
+
+    //red health bar
+    const bossBar = add([
+      rect(300, 20),
+      pos(width() / 2 - 150, 50),
+      color(RED),
+      fixed(),
+      z(101),
+    ]);
+
+    //player Controls
+    onButtonDown("moveRight", () => {
+      player.move(playerSpeed, 0);
+      facing = RIGHT;
+      player.flipX = true;
+      playSoundEffect();
+    });
+
+    onButtonDown("moveLeft", () => {
+      player.move(-playerSpeed, 0);
+      facing = LEFT;
+      player.flipX = false;
+      playSoundEffect();
+    });
+
+    onButtonPress("moveUp", () => {
+      player.doubleJump();
+    });
+
+    //projectile
+    function shoot () {
+      add([
+        sprite("knife"),
+        pos(player.pos),
+        anchor("center"),
+        area(),
+        move(facing, 500),
+        offscreen({
+          destroy: true
+        }),
+        "bullet",
+      ]);
+    }
+
+    onKeyPress("f", shoot);
+
+    //enhanced attack
+    function exAtk () {
+      if (ene >= 3) {
+        ene -= 3;
+        energyText.text = "Energy: " + ene.toString();
+
+        add([
+          sprite("knife"),
+          pos(player.pos),
+          anchor("center"),
+          area(),
+          move(facing, 500),
+          scale(5),
+          offscreen({
+            destroy: true
+          }),
+          "exbullet",
+        ]);
+      }
+    }
+
+    onKeyPress("r", exAtk);
+
+    //player damage
+    function damagePlayer () {
+      if (tDamage) {
+        tDamage = false;
+
+        player.hurt(1);
+        hPoint.text = "Health: " + player.hp();
+
+        if (player.hp() <= 0) {
+          go("lose");
+          return;
+        }
+
+        wait(1, () => {
+          tDamage = true;
+        });
+      }
+    }
+
+
+    //boss Projectile
+    function shootBoss () {
+      if (!boss.exists() || boss.hp() <= 0) {
+        return;
+      }
+
+      let direction = player.pos.sub(boss.pos).unit();
+
+      add([
+        sprite("bossAttack"),
+        pos(boss.pos),
+        anchor("center"),
+        area(),
+        scale(1.5),
+        move(direction, 210),
+        offscreen({
+          destroy: true
+        }),
+        "bossBullet",
+      ]);
+    }
+
+    //boss shoots every 1 second
+    loop(1, () => {
+      shootBoss();
+    });
+
+    //projectile damages the player
+    player.onCollide("bossBullet", (bullet) => {
+      destroy(bullet);
+      damagePlayer();
+    });
+    //touching the boss damages the player
+    player.onCollideUpdate("boss", () => {
+      damagePlayer();
+    });
+
+    //normal spell damages boss
+    onCollide("bullet", "boss", (bullet, boss) => {
+      destroy(bullet);
+      boss.hurt(1);
+    });
+
+    //enhanced spell damages boss
+    onCollide("exbullet", "boss", (bullet, boss) => {
+      destroy(bullet);
+      boss.hurt(3);
+    });
+
+    //updates boss health bar
+    boss.onUpdate(() => {
+      bossBar.width = 300 * Math.max(0, boss.hp()) / 12;
+
+      if (boss.hp() <= 0) {
+        go("win");
+      }
+    });
+
+
+    //Camera stays in place
+    setCamScale(1);
+    setCamPos(center());
+
+    //Keeps the player inside the screen
+    player.onUpdate(() => {
+      player.pos.x = clamp(player.pos.x, 20, width() - 20);
     });
   });
 
