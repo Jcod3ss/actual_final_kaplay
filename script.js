@@ -1547,21 +1547,17 @@ nn.on("load", () => {
     function damagePlayer () {
       if (tDamage) {
         tDamage = false;
-
         player.hurt(1);
         hPoint.text = "Health: " + player.hp();
-
         if (player.hp() <= 0) {
           go("lose");
           return;
         }
-
         wait(1, () => {
           tDamage = true;
         });
       }
     }
-
 
     //boss Projectile
     function shootBoss () {
