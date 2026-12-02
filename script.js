@@ -6,7 +6,7 @@ nn.on("load", () => {
     buttons: {
       moveUp: {
         keyboard: ["up", "w"],
-        gamepad: "dpad-up",
+        gamepad: "south",
       },
       moveDown: {
         keyboard: ["down", "s"],
@@ -20,6 +20,14 @@ nn.on("load", () => {
         keyboard: ["right", "d"],
         gamepad: "dpad-right",
       },
+      atk: {
+        keyboard: ["f"],
+        gamepad: "rtrigger",
+      },
+      bigAtk: {
+        keyboard: ["r"],
+        gamepad: "rshoulder",
+      }
     },
   });
 
@@ -572,8 +580,7 @@ nn.on("load", () => {
         "bullet",
       ]);
     }
-    onKeyPress("f", shoot);
-    onGamepadButtonPress("B", shoot);
+    onButtonPress("atk", shoot);
 
     function exAtk () {
       if (ene >= 3) {
@@ -595,7 +602,7 @@ nn.on("load", () => {
         ]);
       }
     }
-    onKeyPress("r", exAtk);
+    onButtonPress("bigAtk", exAtk);
 
 
     // CAMERA
@@ -873,7 +880,7 @@ nn.on("load", () => {
         "bullet",
       ]);
     }
-    onKeyPress("f", shoot);
+    onButtonPress("atk", shoot);
 
     function exAtk () {
       if (ene >= 3) {
@@ -895,7 +902,7 @@ nn.on("load", () => {
         ]);
       }
     }
-    onKeyPress("r", exAtk);
+    onButtonPress("bigAtk", exAtk);
 
 
     // CAMERA
@@ -1154,7 +1161,7 @@ nn.on("load", () => {
         "bullet",
       ]);
     }
-    onKeyPress("f", shoot);
+    onButtonPress("atk", shoot);
 
     function exAtk () {
       if (ene >= 3) {
@@ -1176,7 +1183,7 @@ nn.on("load", () => {
         ]);
       }
     }
-    onKeyPress("r", exAtk);
+    onButtonPress("bigAtk", exAtk);
 
     //Cannon Creation
     spawnCannon(600, height() - 1000);
@@ -1517,7 +1524,7 @@ nn.on("load", () => {
       ]);
     }
 
-    onKeyPress("f", shoot);
+    onButtonPress("atk", shoot);
 
     //enhanced attack
     function exAtk () {
@@ -1541,7 +1548,7 @@ nn.on("load", () => {
       }
     }
 
-    onKeyPress("r", exAtk);
+    onButtonPress("bigAtk", exAtk);
 
     //player damage
     function damagePlayer () {
