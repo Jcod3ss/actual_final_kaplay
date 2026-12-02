@@ -150,6 +150,9 @@ nn.on("load", () => {
   loadSound(
     "Bigshot", "assets/awp.mp3"
   );
+  loadSound(
+    "portal", "assets/portal.mp3"
+  );
   loadMusic(
     "bgm", "assets/bgmusic.mp3"
   );
@@ -670,6 +673,7 @@ nn.on("load", () => {
 
     //Lvl Exit; change later
     player.onCollide("levelExit", () => {
+      play("portal");
       // level transition
       tween(
         0,
@@ -953,6 +957,7 @@ nn.on("load", () => {
 
     //Lvl Exit; change later
     player.onCollide("levelExit", () => {
+      play("portal");
       // level transition
       tween(
         0,
@@ -1245,6 +1250,7 @@ nn.on("load", () => {
 
     //Lvl Exit; change later
     player.onCollide("levelExit", () => {
+      play("portal");
       // level transition
       tween(
         0,
@@ -1444,6 +1450,7 @@ nn.on("load", () => {
 
     //projectile
     function shoot () {
+      play("shot");
       add([
         sprite("knife"),
         pos(player.pos),
@@ -1464,6 +1471,7 @@ nn.on("load", () => {
       if (ene >= 3) {
         ene -= 3;
         energyText.text = "Energy: " + ene.toString();
+        play("Bigshot");
 
         add([
           sprite("knife"),
