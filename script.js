@@ -104,11 +104,19 @@ nn.on("load", () => {
   //spawn
   loadSprite("eSpawn", "assets/monstercannon.png");
   //cannon
-  loadSprite("cannon", "media/cannon.png");
+  loadSprite("cannon", "assets/cannon.png");
   //projectile
-  loadSprite("star", "media/starprojectile.png", {
+  loadSprite("star", "assets/starprojectile.png", {
     sliceX: 2,
-    sliceY: 3
+    sliceY: 3,
+    anims: {
+      idle: {
+        from: 0,
+        to: 4,
+        loop: true,
+        speed: 10,
+      }
+    }
   });
 
   //Audio
@@ -245,6 +253,24 @@ nn.on("load", () => {
       wait(rand(3, 4), spawnChunk);
     }
     wait(rand(3, 4), spawnChunk);
+  }
+
+  //Shoots a star from the cannon
+  function shootStar (x, y) {
+    const star = add([
+      sprite("star"),
+      pos(x, y),
+      scale(1.5),
+      anchor("center"),
+      area(),
+      move(DOWN, 300),
+      offscreen({
+        destroy: true
+      }),
+      "star"
+    ]);
+
+    star.play("idle");
   }
 
   //instructions scene
@@ -1029,10 +1055,17 @@ nn.on("load", () => {
     }
     onKeyPress("r", exAtk);
 
-    //CANNON CREATION
+    //Cannon Creation
     add([
       sprite("cannon"),
-      pos(600, height() - 650),
+      pos(600, height() - 1000),
+      scale(5),
+      anchor("center"),
+    ]);
+    
+    add([
+      sprite("cannon"),
+      pos(600, height() - 1000),
       scale(5),
       anchor("center"),
     ]);
@@ -1040,18 +1073,7 @@ nn.on("load", () => {
 
     //Star sprite moves down vertically and is fired from the cannon
     loop(2, () => {
-      const star = add([
-        sprite("star"),
-        pos(600, height() - 550),
-        scale(1.5),
-        anchor("center"),
-        area(),
-        offscreen({
-          destroy: true
-        }),
-        "star"
-      ]);
-      star.move(DOWN, 300);
+      shootStar(600, height() - 450);
     });
 
 
@@ -1191,7 +1213,7 @@ nn.on("load", () => {
     ]);
     onKeyPress("enter", () => {
       gameScore = 0;
-      timeLeft = 30;
+      timeLeft = 180;
       go("level1");
     });
   });
@@ -1224,7 +1246,7 @@ nn.on("load", () => {
     ]);
     onKeyPress("enter", () => {
       gameScore = 0;
-      timeLeft = 300;
+      timeLeft = 180;
       ene = 0;
       hth = 0;
       go(cLevel);
