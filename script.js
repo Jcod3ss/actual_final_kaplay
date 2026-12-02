@@ -40,7 +40,7 @@ nn.on("load", () => {
   let hPoint;
   let player;
   let tDamage = true;
-  let cLevel = "level1";
+  let cLevel = "level 1";
 
   //Loading Sprites
   //Player
@@ -112,6 +112,7 @@ nn.on("load", () => {
   loadSprite("bg2", "assets/cave_bg.png");
   loadSprite("bg3", "assets/forest.png");
   loadSprite("death", "assets/ls.gif");
+  loadSprite("winbg", "assets/confetti.jpg");
   //Projectile
   loadSprite("knife", "assets/spell.png");
   //portal
@@ -152,6 +153,9 @@ nn.on("load", () => {
   );
   loadSound(
     "portal", "assets/portal.mp3"
+  );
+  loadSound(
+    "winSound", "assets/win.mp3"
   );
   loadMusic(
     "bgm", "assets/bgmusic.mp3"
@@ -399,12 +403,12 @@ nn.on("load", () => {
       fixed(),
     ]);
     onKeyPress("enter", () => {
-      go("level1");
+      go("level 1");
     });
   });
   //1st level
-  scene("level1", () => {
-    cLevel = "level1";
+  scene("level 1", () => {
+    cLevel = "level 1";
     setGravity(640);
     tDamage = true;
     let facing = RIGHT;
@@ -420,6 +424,17 @@ nn.on("load", () => {
       pos(0, 0),
       scale(20),
       fixed(),
+    ]);
+
+    //Shows what level you are on
+    add([
+      text(cLevel, {
+        size: 24,
+      }),
+      pos(24, 85),
+      color(WHITE),
+      fixed(),
+      z(100),
     ]);
 
     //Adds player sprite to the game
@@ -685,14 +700,14 @@ nn.on("load", () => {
         easings.linear);
       wait(0.5, () => {
         spawnSide = "left";
-        go("level2")
+        go("level 2")
       });
     });
   });
 
   //Start of Scene 2
-  scene("level2", () => {
-    cLevel = "level2";
+  scene("level 2", () => {
+    cLevel = "level 2";
     setGravity(640);
     tDamage = true;
     let facing = RIGHT;
@@ -708,6 +723,17 @@ nn.on("load", () => {
       pos(0, 0),
       scale(15),
       fixed(),
+    ]);
+
+    //Shows what level you are on
+    add([
+      text(cLevel, {
+        size: 24,
+      }),
+      pos(24, 85),
+      color(WHITE),
+      fixed(),
+      z(100),
     ]);
 
     //shows how much health you have
@@ -969,14 +995,14 @@ nn.on("load", () => {
         easings.linear);
       wait(0.5, () => {
         spawnSide = "left";
-        go("level3")
+        go("level 3")
       });
     });
   });
 
   //Start of Scene 3
-  scene("level3", () => {
-    cLevel = "level3";
+  scene("level 3", () => {
+    cLevel = "level 3";
     setGravity(640);
     tDamage = true;
     let facing = RIGHT;
@@ -995,6 +1021,17 @@ nn.on("load", () => {
       fixed(),
     ]);
 
+    //Shows what level you are on
+    add([
+      text(cLevel, {
+        size: 24,
+      }),
+      pos(24, 85),
+      color(WHITE),
+      fixed(),
+      z(100),
+    ]);
+
     //Shows how much energy you have
     const energyText = add([
       text("Energy: " + ene.toString(), {
@@ -1003,7 +1040,7 @@ nn.on("load", () => {
       pos(24, 55),
       color(BLUE),
       fixed(),
-      z(100, )
+      z(100)
     ]);
 
     const timer = add([
@@ -1059,7 +1096,7 @@ nn.on("load", () => {
     makePlatform(1900, height() - 420);
     MovingP(2300, height() - 400, 2400, 2800);
     makePlatform(2900, height() - 500);
-    MovingPVert(3200, height() - 350);
+    MovingPVert(3300, height() - 350);
     MovingP(3600, height() - 300, 3600, 4100);
     makePlatform(4200, height() - 450);
     makePlatform(4500, height() - 300);
@@ -1262,18 +1299,23 @@ nn.on("load", () => {
         easings.linear);
       wait(0.5, () => {
         spawnSide = "left";
-        go("level4")
+        go("level 4")
       });
     });
   });
 
   //LEVEL4 SCENE 4 
   //yayyy boss lvl
-  scene("level4", () => {
-    cLevel = "level4";
+  scene("level 4", () => {
+    cLevel = "level 4";
     setGravity(640);
     let facing = RIGHT;
     tDamage = true;
+    bgm.stop();
+    bgm = play("bgm4", {
+      volume: 0.4,
+      loop: true
+    });
     //cavebackground
     add([
       sprite("bg2", {
@@ -1282,6 +1324,17 @@ nn.on("load", () => {
       }),
       pos(0, 0),
       fixed(),
+    ]);
+
+//Shows what level you are on
+    add([
+      text(cLevel, {
+        size: 24,
+      }),
+      pos(24, 85),
+      color(WHITE),
+      fixed(),
+      z(100),
     ]);
 
     //wizard player
@@ -1297,7 +1350,7 @@ nn.on("load", () => {
       doubleJump(),
       health(3),
     ]);
-    
+
     //energy thing
     const energyText = add([
       text("Energy: " + ene.toString(), {
@@ -1310,7 +1363,7 @@ nn.on("load", () => {
     ]);
 
     //Player health
-      const hPoint = add([
+    const hPoint = add([
       text("Health: " + player.hp(), {
         size: 24,
       }),
@@ -1582,6 +1635,19 @@ nn.on("load", () => {
 
   //Win Scene
   scene("win", (finalScore) => {
+    if (bgm) {
+      bgm.stop();
+    }
+    play("winSound");
+    add([
+      sprite("winbg", {
+        width: width(),
+        height: height(),
+      }),
+      pos(0, 0),
+      fixed(),
+
+    ]);
     add([
       text("You WIN!", {
         size: 32,
@@ -1599,7 +1665,7 @@ nn.on("load", () => {
     onKeyPress("enter", () => {
       gameScore = 0;
       timeLeft = 200;
-      go("level1");
+      go("level 1");
     });
   });
 
