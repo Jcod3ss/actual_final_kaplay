@@ -559,6 +559,24 @@ nn.on("load", () => {
       playSoundEffect();
       player.play("run");
     });
+    
+    onGamepadStick("left", (stick) => {
+  if (stick.x > 0.2) {
+    player.move(playerSpeed, 0);
+    facing = RIGHT;
+    player.flipX = true;
+    playSoundEffect();
+    player.play("run");
+  }
+
+  if (stick.x < -0.2) {
+    player.move(-playerSpeed, 0);
+    facing = LEFT;
+    player.flipX = false;
+    playSoundEffect();
+    player.play("run");
+  }
+});
 
     onButtonPress("moveUp", () => {
       // jump logic
@@ -859,6 +877,24 @@ nn.on("load", () => {
       playSoundEffect();
       player.play("run");
     });
+    
+    onGamepadStick("left", (stick) => {
+  if (stick.x > 0.2) {
+    player.move(playerSpeed, 0);
+    facing = RIGHT;
+    player.flipX = true;
+    playSoundEffect();
+    player.play("run");
+  }
+
+  if (stick.x < -0.2) {
+    player.move(-playerSpeed, 0);
+    facing = LEFT;
+    player.flipX = false;
+    playSoundEffect();
+    player.play("run");
+  }
+});
 
     onButtonPress("moveUp", () => {
       // jump logic
@@ -1140,6 +1176,24 @@ nn.on("load", () => {
       playSoundEffect();
       player.play("run");
     });
+    
+    onGamepadStick("left", (stick) => {
+  if (stick.x > 0.2) {
+    player.move(playerSpeed, 0);
+    facing = RIGHT;
+    player.flipX = true;
+    playSoundEffect();
+    player.play("run");
+  }
+
+  if (stick.x < -0.2) {
+    player.move(-playerSpeed, 0);
+    facing = LEFT;
+    player.flipX = false;
+    playSoundEffect();
+    player.play("run");
+  }
+});
 
     onButtonPress("moveUp", () => {
       // jump logic
@@ -1503,6 +1557,24 @@ nn.on("load", () => {
       player.flipX = false;
       playSoundEffect();
     });
+    
+    onGamepadStick("left", (stick) => {
+  if (stick.x > 0.2) {
+    player.move(playerSpeed, 0);
+    facing = RIGHT;
+    player.flipX = true;
+    playSoundEffect();
+    player.play("run");
+  }
+
+  if (stick.x < -0.2) {
+    player.move(-playerSpeed, 0);
+    facing = LEFT;
+    player.flipX = false;
+    playSoundEffect();
+    player.play("run");
+  }
+});
 
     onButtonPress("moveUp", () => {
       player.doubleJump();
