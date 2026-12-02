@@ -385,6 +385,10 @@ nn.on("load", () => {
 
     //instructions
     const instructions = [
+      "use left joystick to move right and left",
+      "Press B to jump",
+      "Use Y to Enter or Restart",
+      "Use The Right Trigger to shoot spells and R button to Use your Big Spell",
       "use wasd keys to move",
       "Press F to shoot spell",
       "Press R after collecting 3 blue potions for bigger spell",
@@ -396,7 +400,7 @@ nn.on("load", () => {
     instructions.forEach((line, i) => {
       add([
         text(line, {
-          size: 18
+          size: 30
         }),
         pos(center().x, 165 + i * 38),
         anchor("center"),
@@ -406,7 +410,7 @@ nn.on("load", () => {
     });
     //start
     add([
-      text("Press enter to start", {
+      text("Press Y or enter to start", {
         size: 24
       }),
       pos(center().x, height() - 40),
