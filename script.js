@@ -1784,7 +1784,6 @@ nn.on("load", () => {
     ]);
     onButtonPress("enter", () => {
       //gameScore = 0;
-      timeLeft = 180;
       ene = 0;
       hth = 0;
       go(cLevel);
