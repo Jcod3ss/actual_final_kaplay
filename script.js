@@ -397,7 +397,7 @@ nn.on("load", () => {
             pos(100, height() - 160),
             anchor("center"),
             area(),
-            scale(2),
+            scale(3),
             body({
               jumpForce: JUMP_FORCE,
             }),
@@ -973,7 +973,7 @@ nn.on("load", () => {
             pos(100, height() - 160),
             anchor("center"),
             area(),
-            scale(2),
+            scale(3),
             body({
               jumpForce: JUMP_FORCE,
             }),
@@ -1253,7 +1253,7 @@ nn.on("load", () => {
           ]);
 
           add([
-            text("YOU LOSE", {
+            text("YOU DIED", {
               size: 48,
             }),
             pos(center()),
