@@ -1230,8 +1230,6 @@ nn.on("load", () => {
       fixed(),
       z(2)
     ]);
-    
-    
 
     //Shows how much energy you have
     const energyText = add([
