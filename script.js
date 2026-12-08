@@ -745,7 +745,9 @@ nn.on("load", () => {
     }
     onButtonPress("atk", shoot);
 
+    //creates a big projectile that takes 3 energy
     function exAtk () {
+      //if the energy is greater than or equal to 3, the player can press r to shoot a big bolt and subtracts 3 after
       if (ene >= 3) {
         ene -= 3;
         energyText.text = "Energy  " + ene.toString();
