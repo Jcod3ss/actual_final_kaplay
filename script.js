@@ -125,6 +125,8 @@ nn.on("load", () => {
   loadSprite("bg3", "assets/forest.png");
   loadSprite("death", "assets/ls.gif");
   loadSprite("winbg", "assets/confetti.jpg");
+  //hud
+  loadSprite("hud", "assets/ui_board.png");
   //Projectile
   loadSprite("knife", "assets/spell.png");
   //portal
@@ -219,9 +221,12 @@ nn.on("load", () => {
       }),
       "platform"
     ]);
+    //made direction set to 1 for one way
     let dir = 1;
+    //updates every time when the position is moved 
     platform.onUpdate(() => {
       platform.pos.x += 100 * dir * dt();
+      //if statement that makes it so that if the platform goes beyond a certain set boundary on rLim, it will move the other way; vice versa
       if (platform.pos.x >= rLim) {
         dir = -1;
       }
@@ -244,9 +249,12 @@ nn.on("load", () => {
       }),
       "platform"
     ]);
+    //made a direction for the intital movement
     let dir = 1;
+    //updates the y coords everytime the position moves
     platform.onUpdate(() => {
       platform.pos.y += 50 * dir * dt();
+      //if statement where if the height goes below a limit, it changes the other direction; vice versa
       if (platform.pos.y >= height() - 150) {
         dir = -1;
       }
@@ -365,7 +373,7 @@ nn.on("load", () => {
     ]);
     //title
     add([
-      text("night of the mage", {
+      text("Night Of The Mage", {
         size: 42
       }),
       pos(center().x, 55),
@@ -384,30 +392,149 @@ nn.on("load", () => {
     ]);
 
     //instructions
-    const instructions = [
-      "use left joystick to move right and left",
-      "Press B to jump",
-      "Use Y to Enter or Restart",
-      "Use The Right Trigger to shoot spells and R button to Use your Big Spell",
-      "use wasd keys to move",
-      "Press F to shoot spell",
-      "Press R after collecting 3 blue potions for bigger spell",
-      "collect blue poitions to increase speed",
-      "collect red potions to increase health",
-      "reach the portal to advance to next level",
-      "watch timer or you will LOSE!",
-    ];
-    instructions.forEach((line, i) => {
-      add([
-        text(line, {
-          size: 30
-        }),
-        pos(center().x, 165 + i * 38),
-        anchor("center"),
-        color(WHITE),
-        fixed(),
-      ]);
-    });
+    add([
+      text("MOVEMENT", {
+        size: 22
+      }),
+      pos(center().x, 155),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+
+    add([
+      text("use left joystick to move right and left", {
+        size: 16
+      }),
+      pos(center().x, 180),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
+    add([
+      text("Press B to jump", {
+        size: 16
+      }),
+      pos(center().x, 200),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
+    add([
+      text("use wasd keys to move, space to (double) jump", {
+        size: 16
+      }),
+      pos(center().x, 225),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
+    //spells
+    add([
+      text("SPELLS", {
+        size: 22
+      }),
+      pos(center().x, 255),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+
+    add([
+      text("Press F to shoot spell", {
+        size: 16
+      }),
+      pos(center().x, 280),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
+    add([
+      text("Use The Right Trigger to shoot spells and R button to Use your Big Spell", {
+        size: 16
+      }),
+      pos(center().x, 305),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
+    add([
+      text("Press R after collecting 3 blue potions for bigger spell", {
+        size: 16
+      }),
+      pos(center().x, 330),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
+    //potions
+    add([
+      text("POTIONS", {
+        size: 22
+      }),
+      pos(center().x, 365),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+
+    add([
+      text("collect blue poitions to increase speed", {
+        size: 16
+      }),
+      pos(center().x, 390),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
+    add([
+      text("collect red potions to increase health", {
+        size: 16
+      }),
+      pos(center().x, 410),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
+    //goal
+    add([
+      text("GOAL", {
+        size: 22
+      }),
+      pos(center().x, 435),
+      anchor("center"),
+      color(YELLOW),
+      fixed(),
+    ]);
+
+    add([
+      text("reach the portal to advance to next level", {
+        size: 16
+      }),
+      pos(center().x, 460),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
+    add([
+      text("watch timer or you will LOSE!", {
+        size: 16
+      }),
+      pos(center().x, 485),
+      anchor("center"),
+      color(WHITE),
+      fixed(),
+    ]);
+
     //start
     add([
       text("Press Y or enter to start", {
@@ -422,6 +549,7 @@ nn.on("load", () => {
       go("level 1");
     });
   });
+
   //1st level
   scene("level 1", () => {
     cLevel = "level 1";
@@ -442,12 +570,21 @@ nn.on("load", () => {
       fixed(),
     ]);
 
+    //adds HUD
+    add([
+      sprite("hud"),
+      scale(1),
+      pos(0, -30),
+      fixed(),
+      z(2)
+    ]);
+
     //Shows what level you are on
     add([
       text(cLevel, {
         size: 24,
       }),
-      pos(24, 85),
+      pos(10, 110),
       color(WHITE),
       fixed(),
       z(100),
@@ -479,10 +616,10 @@ nn.on("load", () => {
 
     //Shows how much energy you have
     const energyText = add([
-      text("Energy: " + ene.toString(), {
+      text("Energy  " + ene.toString(), {
         size: 24,
       }),
-      pos(24, 55),
+      pos(20, 60),
       color(BLUE),
       fixed(),
       z(100),
@@ -501,10 +638,10 @@ nn.on("load", () => {
 
     //added this over here instead of the health section because this is where player is actually defined
     const hPoint = add([
-      text("Health: " + player.hp(), {
+      text("Health  " + player.hp(), {
         size: 24,
       }),
-      pos(24, 25),
+      pos(20, 20),
       color(RED),
       fixed(),
       z(10)
@@ -546,7 +683,7 @@ nn.on("load", () => {
     spawnBPot(2000, height() - 240);
     spawnBPot(2900, height() - 250);
 
-    // ENEMIES get rid of later
+    // ENEMIES get rid of later nvm
     spawnEnemyWave(4500);
 
     //Player Controls
@@ -567,24 +704,24 @@ nn.on("load", () => {
       playSoundEffect();
       player.play("run");
     });
-    
-    onGamepadStick("left", (stick) => {
-  if (stick.x > 0.2) {
-    player.move(playerSpeed, 0);
-    facing = RIGHT;
-    player.flipX = true;
-    playSoundEffect();
-    player.play("run");
-  }
 
-  if (stick.x < -0.2) {
-    player.move(-playerSpeed, 0);
-    facing = LEFT;
-    player.flipX = false;
-    playSoundEffect();
-    player.play("run");
-  }
-});
+    onGamepadStick("left", (stick) => {
+      if (stick.x > 0.2) {
+        player.move(playerSpeed, 0);
+        facing = RIGHT;
+        player.flipX = true;
+        playSoundEffect();
+        player.play("run");
+      }
+
+      if (stick.x < -0.2) {
+        player.move(-playerSpeed, 0);
+        facing = LEFT;
+        player.flipX = false;
+        playSoundEffect();
+        player.play("run");
+      }
+    });
 
     onButtonPress("moveUp", () => {
       // jump logic
@@ -611,7 +748,7 @@ nn.on("load", () => {
     function exAtk () {
       if (ene >= 3) {
         ene -= 3;
-        energyText.text = "Energy: " + ene.toString();
+        energyText.text = "Energy  " + ene.toString();
         play("Bigshot");
 
         add([
@@ -661,10 +798,10 @@ nn.on("load", () => {
       destroy(item);
       play("drink");
       //Allows the player to heal until they reach 3 health
-      if (player.hp() < 3) {
+      if (player.hp() < 5) {
         player.heal(1);
       }
-      hPoint.text = "Health: " + player.hp();
+      hPoint.text = "Health  " + player.hp();
     });
 
     player.onCollide("Bpot", (item) => {
@@ -672,7 +809,7 @@ nn.on("load", () => {
       destroy(item);
       play("drink");
       ene++;
-      energyText.text = "Energy: " + ene.toString();
+      energyText.text = "Energy  " + ene.toString();
 
       //speed boost
       playerSpeed = BOOST_SPEED;
@@ -690,7 +827,7 @@ nn.on("load", () => {
       if (tDamage) {
         tDamage = false;
         player.hurt(1);
-        hPoint.text = "Health: " + player.hp();
+        hPoint.text = "Health  " + player.hp();
         if (player.hp() <= 0) {
           go("lose");
         }
@@ -763,30 +900,28 @@ nn.on("load", () => {
       text(cLevel, {
         size: 24,
       }),
-      pos(24, 85),
+      pos(10, 110),
       color(WHITE),
       fixed(),
       z(100),
     ]);
-
-    //shows how much health you have
-    /**
-    const heatlhText = add([
-      text(hth.toString(), {
-        size: 24,
-      }),
-      pos(24, 24),
-      color(RED),
+    
+    //adds HUD
+    add([
+      sprite("hud"),
+      scale(1),
+      pos(0, -30),
       fixed(),
-      z(100),
-    ]); **/
+      z(2)
+    ]);
+
 
     //Shows how much energy you have
     const energyText = add([
-      text("Energy: " + ene.toString(), {
+      text("Energy  " + ene.toString(), {
         size: 24,
       }),
-      pos(24, 55),
+      pos(20, 60),
       color(BLUE),
       fixed(),
       z(100, )
@@ -812,13 +947,13 @@ nn.on("load", () => {
         jumpForce: JUMP_FORCE,
       }),
       doubleJump(),
-      health(3),
+      health(4),
     ]);
     const hPoint = add([
-      text("Health: " + player.hp(), {
+      text("Health  " + player.hp(), {
         size: 24,
       }),
-      pos(24, 25),
+      pos(20, 20),
       color(RED),
       fixed(),
       z(10)
@@ -885,24 +1020,24 @@ nn.on("load", () => {
       playSoundEffect();
       player.play("run");
     });
-    
-    onGamepadStick("left", (stick) => {
-  if (stick.x > 0.2) {
-    player.move(playerSpeed, 0);
-    facing = RIGHT;
-    player.flipX = true;
-    playSoundEffect();
-    player.play("run");
-  }
 
-  if (stick.x < -0.2) {
-    player.move(-playerSpeed, 0);
-    facing = LEFT;
-    player.flipX = false;
-    playSoundEffect();
-    player.play("run");
-  }
-});
+    onGamepadStick("left", (stick) => {
+      if (stick.x > 0.2) {
+        player.move(playerSpeed, 0);
+        facing = RIGHT;
+        player.flipX = true;
+        playSoundEffect();
+        player.play("run");
+      }
+
+      if (stick.x < -0.2) {
+        player.move(-playerSpeed, 0);
+        facing = LEFT;
+        player.flipX = false;
+        playSoundEffect();
+        player.play("run");
+      }
+    });
 
     onButtonPress("moveUp", () => {
       // jump logic
@@ -925,11 +1060,13 @@ nn.on("load", () => {
       ]);
     }
     onButtonPress("atk", shoot);
-
+    
+    //basically the same thing as shoot but if you get 3 energy, it will shoot a big atk which will wipe out the crowd;
     function exAtk () {
+      //if statements removes 3 energy if used
       if (ene >= 3) {
         ene -= 3;
-        energyText.text = "Energy: " + ene.toString();
+        energyText.text = "Energy  " + ene.toString();
         play("Bigshot");
 
         add([
@@ -976,11 +1113,11 @@ nn.on("load", () => {
       destroy(item);
       play("drink");
 
-      if (player.hp() < 3) {
+      if (player.hp() < 5) {
         player.heal(1);
       }
 
-      hPoint.text = "Health: " + player.hp();
+      hPoint.text = "Health  " + player.hp();
     });
 
     player.onCollide("Bpot", (item) => {
@@ -988,7 +1125,7 @@ nn.on("load", () => {
       destroy(item);
       play("drink");
       ene++;
-      energyText.text = "Energy: " + ene.toString();
+      energyText.text = "Energy  " + ene.toString();
       //speed boost
       playerSpeed = BOOST_SPEED;
       boostActive = true;
@@ -1003,7 +1140,7 @@ nn.on("load", () => {
       if (tDamage) {
         tDamage = false;
         player.hurt(1);
-        hPoint.text = "Health: " + player.hp();
+        hPoint.text = "Health  " + player.hp();
         if (player.hp() <= 0) {
           go("lose");
         }
@@ -1077,18 +1214,29 @@ nn.on("load", () => {
       text(cLevel, {
         size: 24,
       }),
-      pos(24, 85),
+      pos(10, 110),
       color(WHITE),
       fixed(),
       z(100),
     ]);
+    
+    //adds HUD
+    add([
+      sprite("hud"),
+      scale(1),
+      pos(0, -30),
+      fixed(),
+      z(2)
+    ]);
+    
+    
 
     //Shows how much energy you have
     const energyText = add([
-      text("Energy: " + ene.toString(), {
+      text("Energy  " + ene.toString(), {
         size: 24,
       }),
-      pos(24, 55),
+      pos(20, 60),
       color(BLUE),
       fixed(),
       z(100)
@@ -1114,13 +1262,13 @@ nn.on("load", () => {
         jumpForce: JUMP_FORCE,
       }),
       doubleJump(),
-      health(3),
+      health(4),
     ]);
     const hPoint = add([
-      text("Health: " + player.hp(), {
+      text("Health  " + player.hp(), {
         size: 24,
       }),
-      pos(24, 25),
+      pos(20, 20),
       color(RED),
       fixed(),
       z(10)
@@ -1184,24 +1332,24 @@ nn.on("load", () => {
       playSoundEffect();
       player.play("run");
     });
-    
-    onGamepadStick("left", (stick) => {
-  if (stick.x > 0.2) {
-    player.move(playerSpeed, 0);
-    facing = RIGHT;
-    player.flipX = true;
-    playSoundEffect();
-    player.play("run");
-  }
 
-  if (stick.x < -0.2) {
-    player.move(-playerSpeed, 0);
-    facing = LEFT;
-    player.flipX = false;
-    playSoundEffect();
-    player.play("run");
-  }
-});
+    onGamepadStick("left", (stick) => {
+      if (stick.x > 0.2) {
+        player.move(playerSpeed, 0);
+        facing = RIGHT;
+        player.flipX = true;
+        playSoundEffect();
+        player.play("run");
+      }
+
+      if (stick.x < -0.2) {
+        player.move(-playerSpeed, 0);
+        facing = LEFT;
+        player.flipX = false;
+        playSoundEffect();
+        player.play("run");
+      }
+    });
 
     onButtonPress("moveUp", () => {
       // jump logic
@@ -1228,7 +1376,7 @@ nn.on("load", () => {
     function exAtk () {
       if (ene >= 3) {
         ene -= 3;
-        energyText.text = "Energy: " + ene.toString();
+        energyText.text = "Energy  " + ene.toString();
         play("Bigshot");
 
         add([
@@ -1261,7 +1409,7 @@ nn.on("load", () => {
       if (tDamage) {
         tDamage = false;
         player.hurt(1);
-        hPoint.text = "Health: " + player.hp();
+        hPoint.text = "Health  " + player.hp();
         if (player.hp() <= 0) {
           go("lose");
         }
@@ -1298,11 +1446,11 @@ nn.on("load", () => {
       destroy(item);
       play("drink");
 
-      if (player.hp() < 3) {
+      if (player.hp() < 5) {
         player.heal(1);
       }
 
-      hPoint.text = "Health: " + player.hp();
+      hPoint.text = "Health  " + player.hp();
     });
 
     player.onCollide("Bpot", (item) => {
@@ -1310,7 +1458,7 @@ nn.on("load", () => {
       destroy(item);
       play("drink");
       ene++;
-      energyText.text = "Energy: " + ene.toString();
+      energyText.text = "Energy  " + ene.toString();
       //speed boost
       playerSpeed = BOOST_SPEED;
       boostActive = true;
@@ -1325,7 +1473,7 @@ nn.on("load", () => {
       if (tDamage) {
         tDamage = false;
         player.hurt(1);
-        hPoint.text = "Health: " + player.hp();
+        hPoint.text = "Health  " + player.hp();
         if (player.hp() <= 0) {
           go("lose");
         }
@@ -1395,15 +1543,24 @@ nn.on("load", () => {
       fixed(),
     ]);
 
-//Shows what level you are on
+    //Shows what level you are on
     add([
       text(cLevel, {
         size: 24,
       }),
-      pos(24, 85),
+      pos(10, 110),
       color(WHITE),
       fixed(),
       z(100),
+    ]);
+    
+    //adds HUD
+    add([
+      sprite("hud"),
+      scale(1),
+      pos(0, -30),
+      fixed(),
+      z(2)
     ]);
 
     //wizard player
@@ -1417,15 +1574,15 @@ nn.on("load", () => {
         jumpForce: JUMP_FORCE,
       }),
       doubleJump(),
-      health(3),
+      health(4),
     ]);
 
     //energy thing
     const energyText = add([
-      text("Energy: " + ene.toString(), {
+      text("Energy  " + ene.toString(), {
         size: 24,
       }),
-      pos(24, 55),
+      pos(20, 60),
       color(BLUE),
       fixed(),
       z(100),
@@ -1436,7 +1593,7 @@ nn.on("load", () => {
       text("Health: " + player.hp(), {
         size: 24,
       }),
-      pos(24, 25),
+      pos(20, 20),
       color(RED),
       fixed(),
       z(100),
@@ -1470,11 +1627,11 @@ nn.on("load", () => {
       destroy(item);
       play("drink");
 
-      if (player.hp() < 3) {
+      if (player.hp() < 5) {
         player.heal(1);
       }
 
-      hPoint.text = "Health: " + player.hp();
+      hPoint.text = "Health  " + player.hp();
     });
 
     //Energy pots
@@ -1483,7 +1640,7 @@ nn.on("load", () => {
       play("drink");
 
       ene++;
-      energyText.text = "Energy: " + ene.toString();
+      energyText.text = "Energy  " + ene.toString();
 
       //Speed boost
       playerSpeed = BOOST_SPEED;
@@ -1565,24 +1722,24 @@ nn.on("load", () => {
       player.flipX = false;
       playSoundEffect();
     });
-    
-    onGamepadStick("left", (stick) => {
-  if (stick.x > 0.2) {
-    player.move(playerSpeed, 0);
-    facing = RIGHT;
-    player.flipX = true;
-    playSoundEffect();
-    player.play("run");
-  }
 
-  if (stick.x < -0.2) {
-    player.move(-playerSpeed, 0);
-    facing = LEFT;
-    player.flipX = false;
-    playSoundEffect();
-    player.play("run");
-  }
-});
+    onGamepadStick("left", (stick) => {
+      if (stick.x > 0.2) {
+        player.move(playerSpeed, 0);
+        facing = RIGHT;
+        player.flipX = true;
+        playSoundEffect();
+        player.play("run");
+      }
+
+      if (stick.x < -0.2) {
+        player.move(-playerSpeed, 0);
+        facing = LEFT;
+        player.flipX = false;
+        playSoundEffect();
+        player.play("run");
+      }
+    });
 
     onButtonPress("moveUp", () => {
       player.doubleJump();
@@ -1610,7 +1767,7 @@ nn.on("load", () => {
     function exAtk () {
       if (ene >= 3) {
         ene -= 3;
-        energyText.text = "Energy: " + ene.toString();
+        energyText.text = "Energy  " + ene.toString();
         play("Bigshot");
 
         add([
@@ -1635,7 +1792,7 @@ nn.on("load", () => {
       if (tDamage) {
         tDamage = false;
         player.hurt(1);
-        hPoint.text = "Health: " + player.hp();
+        hPoint.text = "Health  " + player.hp();
         if (player.hp() <= 0) {
           go("lose");
           return;
@@ -1783,9 +1940,9 @@ nn.on("load", () => {
       color(RED),
     ]);
     onButtonPress("enter", () => {
-      //gameScore = 0;
       ene = 0;
       hth = 0;
+      timeLeft = 200;
       go(cLevel);
     });
   });
