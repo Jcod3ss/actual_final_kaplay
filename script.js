@@ -603,16 +603,6 @@ nn.on("load", () => {
       doubleJump(),
       health(3)
     ]);
-    //shows how much health you have
-    /** const heatlhText = add([
-      text(hth.toString(), {
-        size: 24,
-      }),
-      pos(24, 24),
-      color(RED),
-      fixed(),
-      z(100),//makes it so things dont overlap eachother
-    ]); **/
 
     //Shows how much energy you have
     const energyText = add([
